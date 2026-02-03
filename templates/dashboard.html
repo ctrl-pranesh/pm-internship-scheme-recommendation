@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="card shadow p-4 mb-4">
+  <h2>👋 Welcome, {{ user[0] }}!</h2>
+  <p><strong>Email:</strong> {{ user[1] }}</p>
+  <p><strong>Member since:</strong> {{ user[2] }}</p>
+</div>
+
+<div class="card shadow p-4">
+  <h3 class="mb-3">🔎 Quick Search</h3>
+  <form method="POST" class="row g-3">
+    <div class="col-md-4">
+      <label class="form-label">Search by:</label>
+      <select name="search_type" class="form-select">
+        <option value="company">Company</option>
+        <option value="sector">Sector</option>
+        <option value="area">Area</option>
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Enter your query:</label>
+      <input type="text" name="query" class="form-control" required>
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+      <button type="submit" class="btn btn-success w-100">Search</button>
+    </div>
+  </form>
+
+  {% if result %}
+    <h4 class="mt-4">Results:</h4>
+    <table class="table table-bordered table-striped mt-2">
+      <thead class="table-dark">
+        <tr>
+          <th>Company</th>
+          <th>Sector</th>
+          <th>Area</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for _, row in result.iterrows() %}
+        <tr>
+          <td>{{ row['Company'] }}</td>
+          <td>{{ row['Sector'] }}</td>
+          <td>{{ row['Area'] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% elif result is not none %}
+    <div class="alert alert-warning mt-4">No matching records found.</div>
+  {% endif %}
+
+  <hr>
+  <a href="/search" class="btn btn-primary">Go to Full Search Page</a>
+</div>
+{% endblock %}
